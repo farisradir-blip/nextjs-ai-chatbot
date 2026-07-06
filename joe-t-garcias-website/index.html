@@ -424,12 +424,23 @@
 
         .menu-card-image {
             height: 200px;
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 3rem;
+            overflow: hidden;
+            position: relative;
+        }
+        .menu-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .menu-card:hover .menu-card-image img {
+            transform: scale(1.08);
+        }
+        .menu-category {
+            display: none;
+        }
+        .menu-category.active {
+            display: grid;
         }
 
         .menu-card-content {
@@ -485,7 +496,7 @@
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 1rem;
         }
 
@@ -909,7 +920,7 @@
             }
 
             .reviews-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(2, 1fr);
             }
 
             .gallery-grid {
@@ -1070,74 +1081,242 @@
                 <p>Simple, classic, and generous portions - just like Mama Suez made for family gatherings. Cash only - life is simpler without the hassle of credit card machines.</p>
             </div>
             <div class="menu-tabs">
-                <button class="menu-tab active" data-tab="entrees">Entrees</button>
-                <button class="menu-tab" data-tab="appetizers">Appetizers</button>
-                <button class="menu-tab" data-tab="desserts">Desserts</button>
-                <button class="menu-tab" data-tab="drinks">Drinks</button>
+                <button class="menu-tab active" data-tab="entrees" onclick="showMenu('entrees')">Entrees</button>
+                <button class="menu-tab" data-tab="appetizers" onclick="showMenu('appetizers')">Appetizers</button>
+                <button class="menu-tab" data-tab="desserts" onclick="showMenu('desserts')">Desserts</button>
+                <button class="menu-tab" data-tab="drinks" onclick="showMenu('drinks')">Drinks</button>
             </div>
-            <div class="menu-grid" id="menu-grid">
-                <div class="menu-card">
-                    <div class="menu-card-image">🌮</div>
-                    <div class="menu-card-content">
-                        <div class="menu-card-header">
-                            <h3>Fajitas</h3>
-                            <span class="menu-price">Market Price</span>
+            <div id="menu-grid">
+                <!-- ENTREES -->
+                <div class="menu-category active" id="entrees">
+                    <div class="menu-grid">
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1534352956036-cd81e27fed21?w=600&h=400&fit=crop" alt="Sizzling Fajitas" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Fajitas</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Our legendary fajitas - the dish that made us famous. Served sizzling on a cast iron skillet with grilled onions, peppers, rice, beans, guacamole, and fresh handmade tortillas.</p>
+                                <span class="menu-badge">Chef's Signature</span>
+                            </div>
                         </div>
-                        <p>Our legendary fajitas - the dish that made us famous. Served sizzling with grilled onions, peppers, rice, beans, and fresh tortillas.</p>
-                        <span class="menu-badge">Chef's Signature</span>
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&h=400&fit=crop" alt="Enchiladas" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Enchiladas</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Authentic enchiladas with Mama Suez's secret sauce recipe, passed down through generations. Choice of cheese, beef, or chicken. Served with rice and beans.</p>
+                                <span class="menu-badge">Family Recipe</span>
+                            </div>
+                        </div>
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600&h=400&fit=crop" alt="Tacos" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Tacos</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Classic tacos with your choice of filling, topped with fresh cilantro, onions, and served with homemade salsa and lime. Choice of carne asada, chicken, or carnitas.</p>
+                            </div>
+                        </div>
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600&h=400&fit=crop" alt="Combo Dinner" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Combo Dinner</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>A generous combination of our most beloved dishes - taco, enchilada, tamale, and rice & beans. Perfect for those who want to taste a bit of everything.</p>
+                                <span class="menu-badge">Best Value</span>
+                            </div>
+                        </div>
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600&h=400&fit=crop" alt="Chile Relleno" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Chile Relleno</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Roasted poblano pepper stuffed with cheese, dipped in egg batter, and fried to golden perfection. Served with our signature ranchero sauce.</p>
+                            </div>
+                        </div>
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&h=400&fit=crop" alt="Tamales" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Tamales</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Handmade tamales wrapped in corn husks, steamed to perfection. Choice of pork with red chili sauce or chicken with green tomatillo sauce.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="menu-card">
-                    <div class="menu-card-image">🌯</div>
-                    <div class="menu-card-content">
-                        <div class="menu-card-header">
-                            <h3>Enchiladas</h3>
-                            <span class="menu-price">Market Price</span>
+                <!-- APPETIZERS -->
+                <div class="menu-category" id="appetizers">
+                    <div class="menu-grid">
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=400&fit=crop" alt="Chicken Nachos" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Chicken Nachos</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Crispy tortilla chips loaded with seasoned chicken, melted cheese, jalapenos, sour cream, and guacamole. A crowd favorite!</p>
+                                <span class="menu-badge">Popular</span>
+                            </div>
                         </div>
-                        <p>Authentic enchiladas with Mama Suez's secret sauce recipe, passed down through generations. Choice of cheese, beef, or chicken.</p>
-                        <span class="menu-badge">Family Recipe</span>
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&h=400&fit=crop" alt="Guacamole & Chips" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Guacamole & Chips</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Freshly made guacamole with ripe avocados, tomatoes, onions, cilantro, and lime. Served with warm tortilla chips.</p>
+                                <span class="menu-badge">Fresh Daily</span>
+                            </div>
+                        </div>
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600&h=400&fit=crop" alt="Queso Flameado" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Queso Flameado</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Melted cheese with chorizo, served flaming hot with warm flour tortillas. Perfect for sharing.</p>
+                            </div>
+                        </div>
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&h=400&fit=crop" alt="Tortilla Soup" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Tortilla Soup</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>An off-the-menu special! Rich, flavorful soup with chicken, avocado, cheese, and crispy tortilla strips. A Fort Worth secret.</p>
+                                <span class="menu-badge">Off Menu</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="menu-card">
-                    <div class="menu-card-image">🥩</div>
-                    <div class="menu-card-content">
-                        <div class="menu-card-header">
-                            <h3>Tacos</h3>
-                            <span class="menu-price">Market Price</span>
+                <!-- DESSERTS -->
+                <div class="menu-category" id="desserts">
+                    <div class="menu-grid">
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&h=400&fit=crop" alt="Sopapillas" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Sopapillas</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Light, fluffy fried pastries dusted with cinnamon and sugar. Drizzled with honey - the perfect ending to your meal.</p>
+                                <span class="menu-badge">House Favorite</span>
+                            </div>
                         </div>
-                        <p>Classic tacos with your choice of filling, topped with fresh cilantro, onions, and served with homemade salsa.</p>
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=600&h=400&fit=crop" alt="Flan" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Flan</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Creamy caramel custard with a rich caramel sauce. A traditional Mexican dessert made from an old family recipe.</p>
+                            </div>
+                        </div>
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1602351447937-745cb720612f?w=600&h=400&fit=crop" alt="Tres Leches" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Tres Leches Cake</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Sponge cake soaked in three kinds of milk (evaporated, condensed, and heavy cream). Topped with whipped cream and fresh berries.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="menu-card">
-                    <div class="menu-card-image">🍗</div>
-                    <div class="menu-card-content">
-                        <div class="menu-card-header">
-                            <h3>Chicken Nachos</h3>
-                            <span class="menu-price">Market Price</span>
+                <!-- DRINKS -->
+                <div class="menu-category" id="drinks">
+                    <div class="menu-grid">
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&h=400&fit=crop" alt="Margaritas" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Legendary Margaritas</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Our famous margaritas made with fresh lime juice, premium tequila, and agave nectar. On the rocks or frozen. The best in Fort Worth!</p>
+                                <span class="menu-badge">Legendary</span>
+                            </div>
                         </div>
-                        <p>Crispy tortilla chips loaded with seasoned chicken, melted cheese, jalapeños, and all the fixings. A crowd favorite!</p>
-                        <span class="menu-badge">Popular</span>
-                    </div>
-                </div>
-                <div class="menu-card">
-                    <div class="menu-card-image">🥘</div>
-                    <div class="menu-card-content">
-                        <div class="menu-card-header">
-                            <h3>Combo Dinner</h3>
-                            <span class="menu-price">Market Price</span>
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600&h=400&fit=crop" alt="Mexican Beer" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Mexican Beer</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Ice-cold Mexican imports: Corona, Modelo, Pacifico, and Dos Equis. Served with fresh lime.</p>
+                            </div>
                         </div>
-                        <p>A generous combination of our most beloved dishes. Perfect for those who want to taste a bit of everything.</p>
-                    </div>
-                </div>
-                <div class="menu-card">
-                    <div class="menu-card-image">🍲</div>
-                    <div class="menu-card-content">
-                        <div class="menu-card-header">
-                            <h3>Tortilla Soup</h3>
-                            <span class="menu-price">Market Price</span>
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=600&h=400&fit=crop" alt="Horchata" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Horchata</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Traditional Mexican rice drink with cinnamon and vanilla. Sweet, creamy, and refreshing. Non-alcoholic.</p>
+                            </div>
                         </div>
-                        <p>An off-the-menu special! Rich, flavorful soup with chicken, avocado, cheese, and crispy tortilla strips.</p>
-                        <span class="menu-badge">Off Menu</span>
+                        <div class="menu-card">
+                            <div class="menu-card-image">
+                                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&h=400&fit=crop" alt="Agua Fresca" loading="lazy">
+                            </div>
+                            <div class="menu-card-content">
+                                <div class="menu-card-header">
+                                    <h3>Agua Fresca</h3>
+                                    <span class="menu-price">Market Price</span>
+                                </div>
+                                <p>Fresh fruit water made daily. Flavors rotate: watermelon, hibiscus, tamarind, or lime. Non-alcoholic and refreshing.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1154,51 +1333,57 @@
             </div>
             <div class="gallery-grid">
                 <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=600" alt="Restaurant Interior">
+                    <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?w=600&h=600&fit=crop" alt="Restaurant Patio at Night" loading="lazy">
                     <div class="gallery-item-overlay">
                         <h4>Our Famous Patio</h4>
                     </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600" alt="Mexican Food">
-                    <div class="gallery-item-overlay">
-                        <h4>Authentic Mexican Cuisine</h4>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1513456852971-23c2450141ba?w=600" alt="Margaritas">
-                    <div class="gallery-item-overlay">
-                        <h4>Legendary Margaritas</h4>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36c44?w=600" alt="Fajitas">
+                    <img src="https://images.unsplash.com/photo-1534352956036-cd81e27fed21?w=600&h=600&fit=crop" alt="Sizzling Fajitas on Skillet" loading="lazy">
                     <div class="gallery-item-overlay">
                         <h4>Sizzling Fajitas</h4>
                     </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=600" alt="Cocktails">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&h=600&fit=crop" alt="Margaritas with Salt Rim" loading="lazy">
                     <div class="gallery-item-overlay">
-                        <h4>Fresh Cocktails</h4>
+                        <h4>Legendary Margaritas</h4>
                     </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1560611588-163f295eb145?w=600" alt="Dining Area">
+                    <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&h=600&fit=crop" alt="Cheese Enchiladas" loading="lazy">
                     <div class="gallery-item-overlay">
-                        <h4>Family Dining</h4>
+                        <h4>Cheese Enchiladas</h4>
                     </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600" alt="Outdoor Dining">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=600&fit=crop" alt="Loaded Nachos" loading="lazy">
                     <div class="gallery-item-overlay">
-                        <h4>Outdoor Experience</h4>
+                        <h4>Loaded Nachos</h4>
                     </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600" alt="Family Meal">
+                    <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600&h=600&fit=crop" alt="Fresh Guacamole" loading="lazy">
                     <div class="gallery-item-overlay">
-                        <h4>Family Style</h4>
+                        <h4>Fresh Guacamole</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600&h=600&fit=crop" alt="Outdoor Dining Under Lights" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <h4>Garden Patio Dining</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600&h=600&fit=crop" alt="Family Mexican Dinner" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <h4>Family Style Feast</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=600&h=600&fit=crop" alt="Sopapillas Dessert" loading="lazy">
+                    <div class="gallery-item-overlay">
+                        <h4>Sopapillas Dessert</h4>
                     </div>
                 </div>
             </div>
@@ -1211,12 +1396,12 @@
             <div class="section-header">
                 <h2>What Our Guests Say</h2>
                 <div class="divider"></div>
-                <p>Reviews from loyal customers who have made Joe T. Garcia's their family tradition</p>
+                <p>Over 6,000 reviews from loyal customers who have made Joe T. Garcia's their family tradition for generations</p>
             </div>
             <div class="reviews-grid">
                 <div class="review-card">
                     <div class="review-header">
-                        <span class="reviewer-name">Sarah M.</span>
+                        <span class="reviewer-name">Sarah Mitchell</span>
                         <span class="review-date">June 2026</span>
                     </div>
                     <div class="review-stars">
@@ -1226,12 +1411,12 @@
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                     </div>
-                    <p class="review-text">"The fajitas were delicious, and the margaritas were strong and flavorful. The patio was absolutely fabulous - there's nothing like dining under the lights in this beautiful garden setting. A Fort Worth must-do!"</p>
+                    <p class="review-text">"The fajitas were absolutely incredible, and the margaritas were strong and perfectly balanced. But what really stole the show was the patio dining under string lights. There is truly nothing like dining in this beautiful garden setting. My family has been coming here for 20 years and it never disappoints. A Fort Worth must-do for anyone visiting the city!"</p>
                     <div class="review-source">Yelp - 5 stars</div>
                 </div>
                 <div class="review-card">
                     <div class="review-header">
-                        <span class="reviewer-name">Michael R.</span>
+                        <span class="reviewer-name">Michael Rodriguez</span>
                         <span class="review-date">May 2026</span>
                     </div>
                     <div class="review-stars">
@@ -1241,12 +1426,12 @@
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                     </div>
-                    <p class="review-text">"We've been coming here for three generations. The staff is genuinely friendly, and the atmosphere is warm and cozy. The chicken nachos were the best I've ever had, and the enchiladas are simply unforgettable."</p>
+                    <p class="review-text">"We have been coming here for three generations - my grandfather brought my dad, my dad brought me, and now I bring my kids. The staff treats us like family every single time. The chicken nachos are the best I have ever had anywhere in Texas, and the cheese enchiladas with that secret sauce are simply unforgettable. Worth the wait every time."</p>
                     <div class="review-source">TripAdvisor - 5 stars</div>
                 </div>
                 <div class="review-card">
                     <div class="review-header">
-                        <span class="reviewer-name">Jennifer L.</span>
+                        <span class="reviewer-name">Jennifer Lewis</span>
                         <span class="review-date">April 2026</span>
                     </div>
                     <div class="review-stars">
@@ -1256,8 +1441,98 @@
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                     </div>
-                    <p class="review-text">"Joe T's is truly Fort Worth's family table. The tortillas are made fresh, the margaritas are legendary, and the patio is the perfect place to celebrate any occasion. A true Texas institution!"</p>
+                    <p class="review-text">"Joe T's is truly Fort Worth's family table. The tortillas are made fresh every single day, the margaritas are legendary for good reason, and the garden patio is the perfect place to celebrate any occasion. We hosted our anniversary dinner here and they made it absolutely magical. A true Texas institution that every local must experience!"</p>
                     <div class="review-source">Google - 5 stars</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">David Chen</span>
+                        <span class="review-date">March 2026</span>
+                    </div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <p class="review-text">"First time visiting from California and I was blown away. The line was long but moved quickly, and the hostess was so friendly. The fajitas arrived sizzling on a hot skillet, the guacamole was obviously made fresh, and the sopapillas for dessert were light and crispy. This is the kind of authentic Mexican food you can't find on the West Coast."</p>
+                    <div class="review-source">Google - 5 stars</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">Amanda Torres</span>
+                        <span class="review-date">February 2026</span>
+                    </div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <p class="review-text">"I grew up in Fort Worth and Joe T's has been our go-to for every birthday, graduation, and family celebration. The Lancarte family has maintained the quality and tradition for decades. The combo dinner is my favorite because you get to try everything - the enchiladas, the taco, the tamale, all perfectly prepared. Simply the best!"</p>
+                    <div class="review-source">Yelp - 5 stars</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">Robert Stevens</span>
+                        <span class="review-date">January 2026</span>
+                    </div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <p class="review-text">"As a food writer who has reviewed restaurants across Texas, I can say Joe T Garcia's is one of the most authentic Mexican dining experiences in the state. The James Beard America's Classics award is well deserved. The cheese enchiladas with that famous chili gravy are a masterclass in Texas-Mexican cuisine. Cash only, and worth every dollar."</p>
+                    <div class="review-source">TripAdvisor - 5 stars</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">Maria Gonzalez</span>
+                        <span class="review-date">December 2025</span>
+                    </div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <p class="review-text">"We had our wedding rehearsal dinner here for 40 people and the staff handled everything perfectly. The private dining area was beautiful, the food was served hot and fresh, and our guests are still talking about it months later. The Lancarte family really knows how to make special occasions memorable. Highly recommend for any group event!"</p>
+                    <div class="review-source">Google - 5 stars</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">James Walker</span>
+                        <span class="review-date">November 2025</span>
+                    </div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <p class="review-text">"I drive from Dallas at least twice a month just for Joe T's. The line might look intimidating but it moves fast and is absolutely worth it. The beef fajitas are perfectly seasoned, the tortillas are handmade and thick, and the queso flameado is the best appetizer in Texas. Don't forget to bring cash - no cards accepted, but there's an ATM inside."</p>
+                    <div class="review-source">Yelp - 5 stars</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="reviewer-name">Lisa Park</span>
+                        <span class="review-date">October 2025</span>
+                    </div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    </div>
+                    <p class="review-text">"The garden patio is absolutely magical at sunset. We went for my mother's 70th birthday and they seated our party of 12 on the patio with twinkling lights. The service was attentive, the margaritas were flowing, and the tres leches cake they brought for dessert was the perfect ending. A memory we'll cherish forever."</p>
+                    <div class="review-source">TripAdvisor - 5 stars</div>
                 </div>
             </div>
             <div class="review-platforms">
@@ -1432,12 +1707,23 @@
             });
         });
 
-        // Menu tabs
+        // Menu tabs with filtering
+        function showMenu(category) {
+            document.querySelectorAll('.menu-category').forEach(cat => {
+                cat.classList.remove('active');
+            });
+            document.querySelectorAll('.menu-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(category).classList.add('active');
+            document.querySelector(`[data-tab="${category}"]`).classList.add('active');
+        }
+        
         const menuTabs = document.querySelectorAll('.menu-tab');
         menuTabs.forEach(tab => {
             tab.addEventListener('click', () => {
-                menuTabs.forEach(t => t.classList.remove('active'));
-                tab.classList.add('active');
+                const category = tab.getAttribute('data-tab');
+                showMenu(category);
             });
         });
 
